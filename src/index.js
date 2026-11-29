@@ -1,10 +1,10 @@
 // ============================================================
 // @Aprichit_190 - TG: @Aprichit_190
 // emai :
-// FULLY CLEANED BOT WORKER v6.1 — TEXT-ONLY COMMANDS (KV-ONLY)
+// FULLY CLEANED BOT WORKER v6.2 — TEXT-ONLY COMMANDS (KV-ONLY)
 // ============================================================
 
-// ---------- CREDIT (internal only — never leaked in API response) ----------
+// ---------- CREDIT (BLACK KNOWLEDGE / @Aprichit_190) ----------
 const CREDIT = {
   name: "BLACK KNOWLEDGE",
   developer: "@Aprichit_190",
@@ -445,9 +445,9 @@ async function getApiLinksText(key, allowedApis, env) {
       const paramMap = {
         gst: 'gstin=22AAAAA0000A1Z5', tgid: 'id=123456789', ff: 'uid=123456789',
         imei: 'imei=123456789012345', ifsc: 'ifsc=SBIN0000001',
-        pincode: 'code=110001', ip: 'ip=8.8.8.8', tguser: 'username=alonepatel',
+        pincode: 'code=110001', ip: 'ip=8.8.8.8', tguser: 'username=Aprichit_190',
         paknum: 'pak=03001234567', pakcnic: 'q=1234512345671',
-        challan: 'rc=UP32AB1234', instagram: 'term=alonepatel', pakpolice: 'num=03001234567',
+        challan: 'rc=UP32AB1234', instagram: 'term=Aprichit_190', pakpolice: 'num=03001234567',
         upiinfo: 'q=example@ybl', gmailinfo: 'term=example@gmail.com',
         vehicle: 'number=UP32AB1234', v2num: 'rc=UP32AB1234',
         leakk: 'term=test', song: 'name=sanam%20re', paytm: 'info=9876543210',
@@ -550,8 +550,7 @@ function getMainMenuText(isAdmin = false, isReseller = false, isOwner = false) {
 
   msg += "\n━━━━━━━━━━✦✗✦━━━━━━━━━━━\n💬 <b>Contact:</b> @Aprichit_190\n━━━━━━━━━━✦✗✦━━━━━━━━━━━";
   return msg;
-}
-
+    }
 // ============================================================
 // BOT HANDLER
 // ============================================================
@@ -563,9 +562,6 @@ async function handleBot(request, env) {
     const body = await request.json();
     if (!body.message && !body.callback_query) return new Response('OK', { status: 200 });
 
-    // ============================================================
-    // MESSAGES
-    // ============================================================
     if (body.message) {
       const msg = body.message;
       const chatId = msg.chat.id;
@@ -586,7 +582,6 @@ async function handleBot(request, env) {
         await env.API_DATA.put(`user:${fromId}`, JSON.stringify(user));
       }
 
-      // ---------- UNAUTHORIZED ----------
       if (!authorized) {
         if (text === '/testkey') {
           const used = await env.API_DATA.get(`testkey_used:${fromId}`);
@@ -618,21 +613,18 @@ async function handleBot(request, env) {
         return new Response('OK', { status: 200 });
       }
 
-      // ---------- START ----------
       if (text === '/start') {
-        const welcome = "╔═══════════════════════╗\n║ 🔥 𝐖𝐞𝐥𝐜𝐨𝐦𝐞 𝐭𝐨 — ♧BLACL KNOWLEDGE ║\n╠═══════════════════════╣\n║ 𝐀𝐃𝐕𝐀𝐍𝐂𝐄𝐃 𝐊𝐄𝐘 𝐏𝐀𝐍𝐄𝐋 𝐁𝐎𝐓 \n║ 𝐃𝐌 𝐓𝐎 𝐁𝐔𝐘 :: @Aprichit_190 \n╚═══════════════════════╝\n\n━━━━━━━━━━✦✗✦━━━━━━━━━━━\nCONTACT (DM): @Aprichit_190\n━━━━━━━━━━✦✗✦━━━━━━━━━━━";
+        const welcome = "╔═══════════════════════╗\n║ 🔥 𝐖𝐞𝐥𝐜𝐨𝐦𝐞 𝐭𝐨 — ♧BLACK KNOWLEDGE ║\n╠═══════════════════════╣\n║ 𝐀𝐃𝐕𝐀𝐍𝐂𝐄𝐃 𝐊𝐄𝐘 𝐏𝐀𝐍𝐄𝐋 𝐁𝐎𝐓 \n║ 𝐃𝐌 𝐓𝐎 𝐁𝐔𝐘 :: @Aprichit_190 \n╚═══════════════════════╝\n\n━━━━━━━━━━✦✗✦━━━━━━━━━━━\nCONTACT (DM): @Aprichit_190\n━━━━━━━━━━✦✗✦━━━━━━━━━━━";
         await sendPhoto(chatId, 'https://freeimage.host/i/oKEXKpp', welcome, env);
         await sendLongMessage(chatId, getMainMenuText(isAdm, isRes, isOwn), env);
         return new Response('OK', { status: 200 });
       }
 
-      // ---------- COMMANDS ----------
       if (text.startsWith('/')) {
         const parts = text.split(/\s+/);
         const cmd = parts[0].toLowerCase();
         const args = parts.slice(1);
 
-        // ========== GENERAL ==========
         if (cmd === '/help') {
           await sendLongMessage(chatId, getMainMenuText(isAdm, isRes, isOwn), env);
           return new Response('OK', { status: 200 });
@@ -688,7 +680,6 @@ async function handleBot(request, env) {
           return new Response('OK', { status: 200 });
         }
 
-        // ========== RESELLER ==========
         if (cmd === '/genkey' && isRes) {
           if (args.length < 4) {
             await sendTelegram(chatId, "❌ <b>Usage:</b> <code>/genkey &lt;daily&gt; &lt;hourly&gt; &lt;minute&gt; &lt;expiry_days&gt; [apis]</code>\n\n<b>Example:</b> <code>/genkey 100 20 5 365 gst,pan</code>", env);
@@ -698,7 +689,7 @@ async function handleBot(request, env) {
           if ([daily, hourly, minute, days].some(n => isNaN(n) || n < 0)) {
             await sendTelegram(chatId, "❌ Invalid numbers.", env);
             return new Response('OK', { status: 200 });
-          }
+              }
           const allowed = args[4] || '*';
           const newKey = await createAPIKeyForUser(fromId, daily, hourly, minute, days, 0, 0, allowed, env);
           const expiryDate = new Date();
@@ -750,7 +741,7 @@ async function handleBot(request, env) {
           }
           const keyData = await env.API_DATA.get(args[0], 'json');
           if (!keyData) {
-            await sendTelegram(chatId, `❌ Key not found.`, env);
+            await sendTelegram(chatId, "❌ Key not found.", env);
             return new Response('OK', { status: 200 });
           }
           if (!isAdm && String(keyData.user_id) !== String(fromId)) {
@@ -769,7 +760,7 @@ async function handleBot(request, env) {
           }
           const keyData = await env.API_DATA.get(args[0], 'json');
           if (!keyData) {
-            await sendTelegram(chatId, `❌ Key not found.`, env);
+            await sendTelegram(chatId, "❌ Key not found.", env);
             return new Response('OK', { status: 200 });
           }
           if (!isAdm && String(keyData.user_id) !== String(fromId)) {
@@ -781,7 +772,6 @@ async function handleBot(request, env) {
           return new Response('OK', { status: 200 });
         }
 
-        // ========== ADMIN ==========
         if (cmd === '/adduser' && isAdm) {
           if (args.length < 3) {
             await sendTelegram(chatId, "❌ <b>Usage:</b> <code>/adduser &lt;chat_id&gt; &lt;username&gt; &lt;fullname&gt;</code>", env);
@@ -843,7 +833,7 @@ async function handleBot(request, env) {
           if (keys.length > 0) {
             t += `\n<b>Keys:</b>\n`;
             for (const k of keys) t += `• <code>${k.key}</code> - ${k.status}\n`;
-          }
+                                     }
           await sendLongMessage(chatId, t, env);
           return new Response('OK', { status: 200 });
         }
@@ -855,7 +845,7 @@ async function handleBot(request, env) {
           }
           const ok = await setKeyLimits(args[0], parseInt(args[1]), parseInt(args[2]), parseInt(args[3]), env);
           if (ok) await sendTelegram(chatId, `✅ Limits updated: ${args[1]}/${args[2]}/${args[3]}`, env);
-          else await sendTelegram(chatId, `❌ Key not found.`, env);
+          else await sendTelegram(chatId, "❌ Key not found.", env);
           return new Response('OK', { status: 200 });
         }
 
@@ -866,7 +856,7 @@ async function handleBot(request, env) {
           }
           const data = await env.API_DATA.get(args[0], 'json');
           if (!data) {
-            await sendTelegram(chatId, `❌ Key not found.`, env);
+            await sendTelegram(chatId, "❌ Key not found.", env);
             return new Response('OK', { status: 200 });
           }
           const usage = await env.API_DATA.get(`usage:${args[0]}`, 'json') || { daily: 0 };
@@ -949,7 +939,7 @@ async function handleBot(request, env) {
                 target = u.chat_id; break;
               }
             }
-          }
+                                       }
           const keys = await getKeysForUser(target, env);
           let t = `<b>🔑 Keys for ${target}</b>\n━━━━━━━━━━━━━━━━━━━\n\n`;
           if (keys.length === 0) t += "No keys found.";
@@ -971,7 +961,7 @@ async function handleBot(request, env) {
           }
           const del = await deleteAPIKey(args[0], env);
           if (del) await sendTelegram(chatId, `✅ Key <code>${args[0]}</code> deleted.`, env);
-          else await sendTelegram(chatId, `❌ Key not found.`, env);
+          else await sendTelegram(chatId, "❌ Key not found.", env);
           return new Response('OK', { status: 200 });
         }
 
@@ -998,7 +988,7 @@ async function handleBot(request, env) {
           }
           const action = args[0];
           if (!DEFAULT_API_MAP[action]) {
-            await sendTelegram(chatId, `❌ Invalid action.`, env);
+            await sendTelegram(chatId, "❌ Invalid action.", env);
             return new Response('OK', { status: 200 });
           }
           await env.API_DATA.delete(`apiconfig:${action}`);
@@ -1036,7 +1026,6 @@ async function handleBot(request, env) {
           return new Response('OK', { status: 200 });
         }
 
-        // ========== OWNER ==========
         if (cmd === '/addadmin' && isOwn) {
           if (args.length < 1) {
             await sendTelegram(chatId, "❌ <b>Usage:</b> <code>/addadmin &lt;chat_id&gt; [1d/1m/1y]</code>", env);
@@ -1062,7 +1051,6 @@ async function handleBot(request, env) {
           }
           return new Response('OK', { status: 200 });
         }
-
         if (cmd === '/removeadmin' && isOwn) {
           if (args.length < 1) {
             await sendTelegram(chatId, "❌ <b>Usage:</b> <code>/removeadmin &lt;chat_id&gt;</code>", env);
@@ -1169,9 +1157,6 @@ async function handleBot(request, env) {
       }
     }
 
-    // ============================================================
-    // CALLBACK QUERIES
-    // ============================================================
     if (body.callback_query) {
       const cb = body.callback_query;
       const chatId = cb.message.chat.id;
@@ -1205,7 +1190,7 @@ async function handleBot(request, env) {
     console.error('Bot Error:', err);
     return new Response('Error', { status: 500 });
   }
-}
+          }
 
 // ============================================================
 // API HANDLER
@@ -1216,28 +1201,28 @@ async function handleApi(request, env) {
     const key = url.searchParams.get('key');
     const action = url.searchParams.get('action') || 'num';
 
-    if (!key) return Response.json({ error: 'API key required' }, { status: 400 });
+    if (!key) return Response.json({ status: false, error: 'API key required', credit: CREDIT }, { status: 400 });
 
     const keyData = await getKeyData(key, env);
-    if (!keyData) return Response.json({ error: 'Invalid key' }, { status: 401 });
-    if (keyData.status === 'blocked') return Response.json({ error: 'Key blocked' }, { status: 403 });
+    if (!keyData) return Response.json({ status: false, error: 'Invalid key', credit: CREDIT }, { status: 401 });
+    if (keyData.status === 'blocked') return Response.json({ status: false, error: 'Key blocked', credit: CREDIT }, { status: 403 });
 
     if (keyData.expiry_time) {
       const exp = new Date(keyData.expiry_time);
-      if (exp < new Date()) return Response.json({ error: 'Key expired' }, { status: 403 });
+      if (exp < new Date()) return Response.json({ status: false, error: 'Key expired', credit: CREDIT }, { status: 403 });
     }
 
     const usage = await env.API_DATA.get(`usage:${key}`, 'json') || { daily: 0, hourly: 0, minuteCount: 0 };
-    if (usage.daily >= keyData.daily_limit) return Response.json({ error: 'Daily limit reached' }, { status: 429 });
-    if (usage.hourly >= keyData.hourly_limit) return Response.json({ error: 'Hourly limit reached' }, { status: 429 });
-    if (usage.minuteCount >= keyData.minute_limit) return Response.json({ error: 'Minute limit reached' }, { status: 429 });
+    if (usage.daily >= keyData.daily_limit) return Response.json({ status: false, error: 'Daily limit reached', credit: CREDIT }, { status: 429 });
+    if (usage.hourly >= keyData.hourly_limit) return Response.json({ status: false, error: 'Hourly limit reached', credit: CREDIT }, { status: 429 });
+    if (usage.minuteCount >= keyData.minute_limit) return Response.json({ status: false, error: 'Minute limit reached', credit: CREDIT }, { status: 429 });
 
     if (keyData.allowed_apis !== '*' && !keyData.allowed_apis.split(',').includes(action)) {
-      return Response.json({ error: 'API not allowed for this key' }, { status: 403 });
+      return Response.json({ status: false, error: 'API not allowed for this key', credit: CREDIT }, { status: 403 });
     }
 
     const baseUrl = await getApiBase(action, env);
-    if (!baseUrl) return Response.json({ error: 'API not found' }, { status: 404 });
+    if (!baseUrl) return Response.json({ status: false, error: 'API not found', credit: CREDIT }, { status: 404 });
 
     const paramKey = PARAM_MAP[action] || 'q';
     const param = url.searchParams.get(paramKey) || url.searchParams.get('q') || '';
@@ -1253,16 +1238,27 @@ async function handleApi(request, env) {
     await logAPICall(key, action, param, env);
 
     const sanitized = sanitizeResponse(apiData);
-    return Response.json({ status: true, action, data: sanitized });
+    return Response.json({
+      status: true,
+      action,
+      credit: CREDIT,
+      data: sanitized
+    });
   } catch (err) {
-    return Response.json({ error: err.message }, { status: 500 });
+    return Response.json({ status: false, error: err.message, credit: CREDIT }, { status: 500 });
   }
 }
 
-// ---------- SANITIZE (removes credit / attribution keys) ----------
+// ---------- SANITIZE (replaces old credit strings & removes old credit keys) ----------
 function sanitizeResponse(data) {
   const blacklistExact = new Set(['credit', 'developer', 'author', 'owner', 'contact', 'footer', 'telegram', 'maker', 'created_by', 'tg', 'channel', 'powered_by']);
   const blacklistContains = ['credit', 'developer', 'powered', 'alonepatel'];
+
+  if (typeof data === 'string') {
+    return data
+      .replace(/@?alone_?patel(\.shop)?/gi, CREDIT.developer)
+      .replace(/alone\s*patel/gi, CREDIT.name);
+  }
   if (Array.isArray(data)) return data.map(sanitizeResponse);
   if (data && typeof data === 'object') {
     const newObj = {};
@@ -1276,7 +1272,6 @@ function sanitizeResponse(data) {
   }
   return data;
 }
-
 // ============================================================
 // MAIN FETCH HANDLER
 // ============================================================
@@ -1290,6 +1285,6 @@ export default {
     if (request.method === 'POST') {
       return handleBot(request, env);
     }
-    return new Response('BLACK KNOWLEDGE API SERVER — Running ✅ API BANANE ME TERI MA KA BOOR FAAT JAYEGA', { status: 200 });
+    return new Response(`BLACK KNOWLEDGE API SERVER — Running ✅ (${CREDIT.developer})`, { status: 200 });
   }
 };
